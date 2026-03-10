@@ -1,0 +1,17 @@
+{
+  "name": "AI Design Reviewer",
+  "id": "0000000000000000000",
+  "api": "1.0.0",
+  "main": "dist/sandbox/code.js",
+  "ui": "dist/ui/index.html",
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["https://api.aidesignreviewer.com"],
+    "reasoning": "Required to send design data to AI backend for analysis. The plugin captures a screenshot and scene graph of the selected frame, sends them to our backend which calls Google Gemini for review. No data is stored permanently."
+  },
+  "permissions": ["currentuser"],
+  "capabilities": [],
+  "enablePrivatePluginApi": false,
+  "enableProposedApi": false
+}
