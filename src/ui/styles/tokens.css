@@ -1,0 +1,76 @@
+:root {
+  /* Figma-like design tokens — light mode defaults */
+  --color-bg: var(--figma-color-bg, #ffffff);
+  --color-bg-secondary: var(--figma-color-bg-secondary, #f5f5f5);
+  --color-bg-hover: var(--figma-color-bg-hover, #f0f0f0);
+  --color-bg-selected: var(--figma-color-bg-selected, #e8f0fe);
+  --color-text: var(--figma-color-text, #333333);
+  --color-text-secondary: var(--figma-color-text-secondary, #888888);
+  --color-text-disabled: var(--figma-color-text-disabled, #bbbbbb);
+  --color-border: var(--figma-color-border, #e5e5e5);
+  --color-brand: var(--figma-color-bg-brand, #0d99ff);
+  --color-brand-hover: #0b87e0;
+
+  /* Severity colors */
+  --color-critical: #e83333;
+  --color-critical-bg: #fef2f2;
+  --color-warning: #f2a626;
+  --color-warning-bg: #fffbeb;
+  --color-info: #338ef0;
+  --color-info-bg: #eff6ff;
+
+  /* Score colors */
+  --color-score-great: #22c55e;
+  --color-score-good: #84cc16;
+  --color-score-ok: #f2a626;
+  --color-score-poor: #e83333;
+
+  /* Toast/success */
+  --color-success: #22c55e;
+  --color-success-bg: #f0fdf4;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 11px;
+  --font-size-md: 12px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 20px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+}
+
+/* Dark mode overrides — Figma sets prefers-color-scheme when using dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--figma-color-bg, #2c2c2c);
+    --color-bg-secondary: var(--figma-color-bg-secondary, #383838);
+    --color-bg-hover: var(--figma-color-bg-hover, #404040);
+    --color-bg-selected: var(--figma-color-bg-selected, #1a3a5c);
+    --color-text: var(--figma-color-text, #eeeeee);
+    --color-text-secondary: var(--figma-color-text-secondary, #aaaaaa);
+    --color-text-disabled: var(--figma-color-text-disabled, #666666);
+    --color-border: var(--figma-color-border, #484848);
+    --color-brand-hover: #3daeff;
+
+    /* Severity backgrounds — darker, muted variants */
+    --color-critical-bg: #3d1c1c;
+    --color-warning-bg: #3d2f10;
+    --color-info-bg: #1a2940;
+
+    /* Success */
+    --color-success-bg: #1a3320;
+  }
+}
