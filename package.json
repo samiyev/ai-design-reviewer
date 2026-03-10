@@ -1,0 +1,59 @@
+{
+  "name": "ai-design-reviewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered design review plugin for Figma",
+  "scripts": {
+    "dev:sandbox": "vite build --config vite.config.sandbox.ts --watch",
+    "dev:ui": "vite build --config vite.config.ui.ts --watch",
+    "dev": "concurrently \"npm run dev:sandbox\" \"npm run dev:ui\"",
+    "build": "vite build --config vite.config.sandbox.ts && vite build --config vite.config.ui.ts",
+    "build:backend": "tsc -p backend/tsconfig.json",
+    "dev:backend": "tsx watch backend/src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"backend/src/**/*.ts\" \"tests/**/*.ts\"",
+    "smoke-test": "MOCK=1 ./scripts/smoke-test.sh",
+    "smoke-test:full": "./scripts/smoke-test.sh",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f backend",
+    "dev:landing": "npx serve landing -p 3334",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@figma/plugin-typings": "^1.104.0",
+    "@google/genai": "^1.43.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.18.0",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.0.3",
+    "vitest": "^2.1.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}

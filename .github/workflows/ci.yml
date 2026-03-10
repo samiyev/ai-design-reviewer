@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npx vitest run --reporter=verbose
+        env:
+          NODE_ENV: test
+
+      - name: Build plugin
+        run: npm run build
+
+      - name: Build backend
+        run: npm run build:backend
+
+      - name: Smoke test (mock mode)
+        run: |
+          chmod +x scripts/smoke-test.sh
+          MOCK=1 VALID_API_KEYS="sk-smoke:pro" scripts/smoke-test.sh
+        env:
+          NODE_ENV: test
+
+      - name: Upload plugin artifacts
+        uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: figma-plugin
+          path: |
+            dist/sandbox/code.js
+            dist/ui/index.html
+            manifest.json
+          retention-days: 30
