@@ -21,6 +21,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "tests/**/*.ts",
+    "cli/**/*.ts",
     "vite.config.*.ts",
     "vitest.config.ts"
   ],
