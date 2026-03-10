@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — AI Design Reviewer</title>
+  <meta name="description" content="Design review insights, plugin updates, and best practices from the AI Design Reviewer team.">
+  <meta property="og:title" content="Blog — AI Design Reviewer">
+  <meta property="og:description" content="Design review insights, plugin updates, and best practices.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/blog">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.10);
+      --accent: #8b5cf6;
+      --accent-light: #ede9fe;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-warm: #fefcf9;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --max-w: 880px;
+      --nav-h: 57px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+      --dot-color: rgba(15, 23, 42, 0.035);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-alt: #111827;
+        --bg-warm: #12141c;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --accent-light: rgba(139, 92, 246, 0.15);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+        --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--brand);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 16px; height: 16px; }
+    .nav__logo b { color: var(--brand); font-weight: 800; }
+    .nav__back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--brand); }
+    .nav__back svg { width: 16px; height: 16px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 72px 24px 24px;
+    }
+    .hero__label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero__desc {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 560px;
+    }
+
+    /* ── FEATURED POST ──────────────────────────── */
+    .featured {
+      max-width: var(--max-w);
+      margin: 48px auto 0;
+      padding: 0 24px;
+    }
+    .featured__card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .featured__card:hover {
+      box-shadow: var(--shadow-lg), 0 0 20px rgba(13, 153, 255, 0.1);
+      border-color: var(--brand);
+    }
+    .featured__img {
+      background: linear-gradient(135deg, #0d99ff 0%, #8b5cf6 50%, #ec4899 100%);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured__img-deco {
+      width: 120px;
+      height: 120px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 24px;
+      transform: rotate(12deg);
+      position: relative;
+    }
+    .featured__img-deco::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+    }
+    .featured__img-deco::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 32px;
+      height: 32px;
+      margin: -16px 0 0 -16px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+    }
+    .featured__body {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured__tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 12px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 100px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .featured__title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .featured__excerpt {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .featured__meta {
+      font-size: 13px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .featured__meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-light);
+    }
+    @media (max-width: 700px) {
+      .featured__card { grid-template-columns: 1fr; }
+      .featured__img { min-height: 180px; }
+      .featured__body { padding: 28px 24px; }
+    }
+
+    /* ── POST GRID ──────────────────────────────── */
+    .posts {
+      max-width: var(--max-w);
+      margin: 56px auto 0;
+      padding: 0 24px 80px;
+    }
+    .posts__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .posts__title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .posts__filter {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-alt);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid var(--border-light);
+    }
+    .posts__filter-btn {
+      border: none;
+      background: none;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .posts__filter-btn:hover { color: var(--text); }
+    .posts__filter-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .posts__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .post-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .post-card:hover {
+      box-shadow: var(--shadow-md), 0 0 16px rgba(13, 153, 255, 0.1);
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+    .post-card__img {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-card__img-icon {
+      font-size: 36px;
+      filter: grayscale(0.1);
+    }
+    .post-card__body {
+      padding: 20px;
+    }
+    .post-card__tag {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 100px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .post-card__tag--guide { background: var(--brand-light); color: var(--brand); }
+    .post-card__tag--update { background: var(--accent-light); color: var(--accent); }
+    .post-card__tag--tutorial { background: rgba(34,197,94,0.1); color: #16a34a; }
+    .post-card__tag--opinion { background: rgba(245,158,11,0.1); color: #d97706; }
+
+    .post-card__title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .post-card__excerpt {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .post-card__meta {
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .post-card__meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-light);
+    }
+
+    /* ── NEWSLETTER ──────────────────────────────── */
+    .newsletter {
+      max-width: var(--max-w);
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+    .newsletter__box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter__box::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--brand-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .newsletter__title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .newsletter__desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .newsletter__form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .newsletter__input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg-elevated);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter__input:focus { border-color: var(--brand); }
+    .newsletter__btn {
+      padding: 12px 24px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .newsletter__btn:hover { background: var(--brand-dark); box-shadow: 0 0 20px rgba(13, 153, 255, 0.3); }
+    @media (max-width: 480px) {
+      .newsletter__form { flex-direction: column; }
+      .newsletter__box { padding: 32px 24px; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+    }
+    .footer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer__brand b { color: var(--brand); font-weight: 800; }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--brand); }
+    .footer__links a.active { color: var(--brand); font-weight: 600; }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    .fade-in-d1 { animation-delay: 0.08s; }
+    .fade-in-d2 { animation-delay: 0.16s; }
+    .fade-in-d3 { animation-delay: 0.24s; }
+    .fade-in-d4 { animation-delay: 0.32s; }
+    .fade-in-d5 { animation-delay: 0.40s; }
+    .fade-in-d6 { animation-delay: 0.48s; }
+    .fade-in-d7 { animation-delay: 0.56s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">
+        <span class="nav__logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1.5" width="12" height="3" rx="1" fill="#fff"/>
+            <rect x="2" y="6.5" width="9" height="3" rx="1" fill="#fff" opacity=".75"/>
+            <rect x="2" y="11.5" width="12" height="3" rx="1" fill="#fff" opacity=".55"/>
+          </svg>
+        </span>
+        AI Design <b>Reviewer</b>
+      </a>
+      <a href="./index.html" class="nav__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero__label">Blog</div>
+    <h1>Insights &amp; Updates</h1>
+    <p class="hero__desc">Design review tips, plugin updates, and thoughts on building better interfaces with AI-assisted quality checks.</p>
+  </header>
+
+  <!-- Featured Post -->
+  <section class="featured fade-in fade-in-d1">
+    <a href="#" class="featured__card">
+      <div class="featured__img">
+        <div class="featured__img-deco"></div>
+      </div>
+      <div class="featured__body">
+        <span class="featured__tag">Guide</span>
+        <h2 class="featured__title">The Complete Guide to Design QA: From Manual Checks to AI-Powered Reviews</h2>
+        <p class="featured__excerpt">Learn how design teams are shifting from tedious manual QA spreadsheets to automated, AI-driven review workflows that catch issues before handoff.</p>
+        <div class="featured__meta">
+          <span>Mar 1, 2026</span>
+          <span class="featured__meta-dot"></span>
+          <span>12 min read</span>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Posts Grid -->
+  <section class="posts">
+    <div class="posts__header fade-in fade-in-d2">
+      <h2 class="posts__title">All Posts</h2>
+      <div class="posts__filter">
+        <button class="posts__filter-btn active" data-filter="all">All</button>
+        <button class="posts__filter-btn" data-filter="guide">Guides</button>
+        <button class="posts__filter-btn" data-filter="update">Updates</button>
+        <button class="posts__filter-btn" data-filter="tutorial">Tutorials</button>
+      </div>
+    </div>
+
+    <div class="posts__grid">
+
+      <a href="#" class="post-card fade-in fade-in-d3" data-category="guide">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);">
+          <span class="post-card__img-icon">&#x1F3AF;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--guide">Guide</span>
+          <h3 class="post-card__title">WCAG Contrast Ratios Explained: What Designers Actually Need to Know</h3>
+          <p class="post-card__excerpt">A practical breakdown of WCAG AA and AAA contrast requirements, with real examples of passing and failing color combinations in modern UI design.</p>
+          <div class="post-card__meta">
+            <span>Feb 24, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="post-card fade-in fade-in-d4" data-category="update">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #ede9fe 0%, #e0e7ff 100%);">
+          <span class="post-card__img-icon">&#x1F680;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--update">Update</span>
+          <h3 class="post-card__title">v0.4.0: Canvas Annotations, Export Reports &amp; Team History</h3>
+          <p class="post-card__excerpt">The biggest release yet. Annotate issues directly on your Figma canvas, export Markdown reports, and share review history with your team.</p>
+          <div class="post-card__meta">
+            <span>Feb 18, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="post-card fade-in fade-in-d5" data-category="tutorial">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);">
+          <span class="post-card__img-icon">&#x1F6E0;&#xFE0F;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--tutorial">Tutorial</span>
+          <h3 class="post-card__title">Setting Up AI Design Reviewer for Your Team in 5 Minutes</h3>
+          <p class="post-card__excerpt">A step-by-step walkthrough for team leads: install the plugin, get API keys, invite members, and run your first shared review.</p>
+          <div class="post-card__meta">
+            <span>Feb 10, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="post-card fade-in fade-in-d5" data-category="opinion">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+          <span class="post-card__img-icon">&#x1F4AD;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--opinion">Opinion</span>
+          <h3 class="post-card__title">Why AI Won't Replace Design Review (But Will Transform It)</h3>
+          <p class="post-card__excerpt">AI catches spacing bugs and contrast violations. Humans catch conceptual misalignment. Here's why you need both and how to balance them.</p>
+          <div class="post-card__meta">
+            <span>Feb 3, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>7 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="post-card fade-in fade-in-d6" data-category="guide">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #fce7f3 0%, #fde2e2 100%);">
+          <span class="post-card__img-icon">&#x1F4D0;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--guide">Guide</span>
+          <h3 class="post-card__title">8-Point Spacing Grid: The Foundation of Consistent UI</h3>
+          <p class="post-card__excerpt">Why the 8px grid exists, how to use it properly in Figma, and how AI Design Reviewer detects deviations automatically.</p>
+          <div class="post-card__meta">
+            <span>Jan 27, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="post-card fade-in fade-in-d7" data-category="update">
+        <div class="post-card__img" style="background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);">
+          <span class="post-card__img-icon">&#x2728;</span>
+        </div>
+        <div class="post-card__body">
+          <span class="post-card__tag post-card__tag--update">Update</span>
+          <h3 class="post-card__title">Introducing AI Design Reviewer: Your Automated Design Critic</h3>
+          <p class="post-card__excerpt">We're launching AI Design Reviewer, a Figma plugin that combines deterministic pre-checks with Google Gemini analysis to review your designs in 30 seconds.</p>
+          <div class="post-card__meta">
+            <span>Jan 15, 2026</span>
+            <span class="post-card__meta-dot"></span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter fade-in">
+    <div class="newsletter__box">
+      <h2 class="newsletter__title">Stay in the loop</h2>
+      <p class="newsletter__desc">Get design review tips and plugin updates. No spam, unsubscribe anytime.</p>
+      <form class="newsletter__form" id="newsletter-form">
+        <input type="email" class="newsletter__input" placeholder="you@company.com" required autocomplete="email">
+        <button type="submit" class="newsletter__btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">AI Design <b>Reviewer</b></div>
+      <div class="footer__links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./blog.html" class="active">Blog</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./security.html">Security</a>
+      </div>
+      <div class="footer__copy">&copy; 2026 AI Design Reviewer. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    'use strict';
+
+    /* ── Category filter ─────────────────────── */
+    var filterBtns = document.querySelectorAll('[data-filter]');
+    var cards = document.querySelectorAll('[data-category]');
+
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.getAttribute('data-filter');
+
+        cards.forEach(function(card) {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ── Newsletter form ─────────────────────── */
+    var form = document.getElementById('newsletter-form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var input = form.querySelector('input[type="email"]');
+        var btn = form.querySelector('button');
+        var email = input.value.trim();
+        if (!email) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Subscribing...';
+
+        try {
+          var stored = JSON.parse(localStorage.getItem('newsletter_emails') || '[]');
+          if (stored.indexOf(email) === -1) {
+            stored.push(email);
+            localStorage.setItem('newsletter_emails', JSON.stringify(stored));
+          }
+        } catch (err) { /* localStorage unavailable */ }
+
+        setTimeout(function() {
+          btn.textContent = 'Subscribed!';
+          input.value = '';
+          input.disabled = true;
+          setTimeout(function() {
+            btn.disabled = false;
+            input.disabled = false;
+            btn.textContent = 'Subscribe';
+          }, 3000);
+        }, 800);
+      });
+    }
+  })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Changelog — AI Design Reviewer</title>
+  <meta name="description" content="See what's new in AI Design Reviewer. Release notes, new features, improvements, and bug fixes.">
+  <meta property="og:title" content="Changelog — AI Design Reviewer">
+  <meta property="og:description" content="Release notes and updates for AI Design Reviewer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/changelog">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.10);
+      --accent: #8b5cf6;
+      --accent-light: #ede9fe;
+      --success: #22c55e;
+      --success-light: rgba(34, 197, 94, 0.08);
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.08);
+      --error: #ef4444;
+      --error-light: rgba(239, 68, 68, 0.08);
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 720px;
+      --nav-h: 57px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+      --dot-color: rgba(15, 23, 42, 0.035);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-alt: #111827;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --accent-light: rgba(139, 92, 246, 0.15);
+        --success-light: rgba(34, 197, 94, 0.12);
+        --warning-light: rgba(245, 158, 11, 0.12);
+        --error-light: rgba(239, 68, 68, 0.12);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 32px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--brand);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 16px; height: 16px; }
+    .nav__logo b { color: var(--brand); font-weight: 800; }
+    .nav__back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--brand); }
+    .nav__back svg { width: 16px; height: 16px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 72px 24px 16px;
+      text-align: center;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero__badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero__desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── TIMELINE ────────────────────────────────── */
+    .timeline {
+      max-width: var(--max-w);
+      margin: 48px auto 80px;
+      padding: 0 24px;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 42px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    @media (max-width: 600px) {
+      .timeline::before { left: 20px; }
+    }
+
+    /* ── RELEASE ─────────────────────────────────── */
+    .release {
+      position: relative;
+      padding-left: 80px;
+      padding-bottom: 56px;
+    }
+    .release:last-child { padding-bottom: 0; }
+    @media (max-width: 600px) {
+      .release { padding-left: 48px; }
+    }
+
+    .release__dot {
+      position: absolute;
+      left: 34px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--brand);
+      z-index: 2;
+    }
+    .release:first-child .release__dot {
+      background: var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-light);
+    }
+    @media (max-width: 600px) {
+      .release__dot { left: 12px; }
+    }
+
+    .release__header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .release__version {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .release__date {
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .release__latest {
+      display: inline-flex;
+      padding: 2px 10px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .release__summary {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Change groups */
+    .changes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .change-group__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .change-group__label--added { background: var(--success-light); color: var(--success); }
+    .change-group__label--improved { background: var(--brand-light); color: var(--brand); }
+    .change-group__label--fixed { background: var(--error-light); color: var(--error); }
+    .change-group__label--changed { background: var(--warning-light); color: var(--warning); }
+
+    .change-group__label svg { width: 12px; height: 12px; }
+
+    .change-list {
+      list-style: none;
+      margin: 0 0 8px;
+    }
+    .change-list li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 4px 0 4px 20px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .change-list li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .change-list code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .fade-in-d1 { animation-delay: 0.06s; }
+    .fade-in-d2 { animation-delay: 0.12s; }
+    .fade-in-d3 { animation-delay: 0.18s; }
+    .fade-in-d4 { animation-delay: 0.24s; }
+    .fade-in-d5 { animation-delay: 0.30s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+    }
+    .footer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer__brand b { color: var(--brand); font-weight: 800; }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--brand); }
+    .footer__links a.active { color: var(--brand); font-weight: 600; }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">
+        <span class="nav__logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1.5" width="12" height="3" rx="1" fill="#fff"/>
+            <rect x="2" y="6.5" width="9" height="3" rx="1" fill="#fff" opacity=".75"/>
+            <rect x="2" y="11.5" width="12" height="3" rx="1" fill="#fff" opacity=".55"/>
+          </svg>
+        </span>
+        AI Design <b>Reviewer</b>
+      </a>
+      <a href="./index.html" class="nav__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero__badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+      </svg>
+      Releases
+    </div>
+    <h1>Changelog</h1>
+    <p class="hero__desc">Every feature, improvement, and fix shipped to AI Design Reviewer.</p>
+  </header>
+
+  <!-- Timeline -->
+  <div class="timeline">
+
+    <!-- v0.6.0 -->
+    <article class="release fade-in fade-in-d1" id="v060">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.6.0</span>
+        <span class="release__date">March 1, 2026</span>
+        <span class="release__latest">Latest</span>
+      </div>
+      <p class="release__summary">Migrated AI backend from Anthropic Claude to Google Gemini — faster analysis, lower cost, same quality.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>Google Gemini as the new default AI provider</li>
+            <li>Free tier now uses <code>Gemini 2.0 Flash</code> — 8x cheaper per analysis</li>
+            <li>Pro &amp; Team tiers use <code>Gemini 2.5 Pro</code> with advanced vision capabilities</li>
+            <li>Environment-based provider switching (<code>AI_PROVIDER</code> env var)</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--improved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Improved
+          </span>
+          <ul class="change-list">
+            <li>Unified AI provider factory — clean interface for swapping LLM backends</li>
+            <li>Provider-aware health checks and startup validation</li>
+            <li>Updated cost estimation with Gemini pricing</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- v0.5.0 -->
+    <article class="release fade-in fade-in-d2" id="v050">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.5.0</span>
+        <span class="release__date">March 1, 2026</span>
+      </div>
+      <p class="release__summary">REST API and webhooks for CI/CD integration, plus a new onboarding flow for first-time users.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>REST API endpoint <code>POST /api/analyze</code> for headless design review</li>
+            <li>Webhook support with HMAC-SHA256 signed payloads</li>
+            <li>New 3-step onboarding screen with API key setup wizard</li>
+            <li>Landing page, documentation, blog, and legal pages</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--improved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Improved
+          </span>
+          <ul class="change-list">
+            <li>Analysis speed improved by 30% with parallel pre-check execution</li>
+            <li>Settings screen now shows plan details, usage quota, and feature availability</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- v0.4.0 -->
+    <article class="release fade-in fade-in-d2" id="v040">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.4.0</span>
+        <span class="release__date">February 18, 2026</span>
+      </div>
+      <p class="release__summary">Canvas annotations, Markdown export, and team review history. The biggest feature release yet.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>Canvas annotations — overlay numbered issue markers directly on Figma canvas</li>
+            <li>Clear annotations button to remove all markers at once</li>
+            <li>Markdown export — copy full analysis report to clipboard</li>
+            <li>Review history screen with pagination and delete functionality</li>
+            <li>Team plan with shared history, member management, and usage analytics</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--improved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Improved
+          </span>
+          <ul class="change-list">
+            <li>Results screen redesigned with collapsible category sections</li>
+            <li>Score ring now shows category breakdown on hover</li>
+            <li>Issue cards now have "Focus in canvas" button to zoom to the affected node</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--fixed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Fixed
+          </span>
+          <ul class="change-list">
+            <li>Fixed crash when analyzing frames with deeply nested auto-layout</li>
+            <li>Fixed contrast ratio calculation for semi-transparent backgrounds</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- v0.3.0 -->
+    <article class="release fade-in fade-in-d3" id="v030">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.3.0</span>
+        <span class="release__date">February 5, 2026</span>
+      </div>
+      <p class="release__summary">Pro plan launch with Claude Sonnet, all 8 review categories, and per-category scoring.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>Pro plan ($12/mo) with 200 reviews, all categories, and Claude Sonnet</li>
+            <li>5 new AI-powered categories: visual hierarchy, layout quality, typography quality, component consistency, general UX</li>
+            <li>Per-category score breakdown in results</li>
+            <li>Settings screen with API key management and plan info</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--changed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Changed
+          </span>
+          <ul class="change-list">
+            <li>Free plan limited to 10 reviews/month (previously unlimited)</li>
+            <li>Free plan uses Claude Haiku (previously Sonnet)</li>
+            <li>Category toggles moved from results to home screen</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- v0.2.0 -->
+    <article class="release fade-in fade-in-d4" id="v020">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.2.0</span>
+        <span class="release__date">January 22, 2026</span>
+      </div>
+      <p class="release__summary">AI-powered analysis with Claude, score ring visualization, and toast notifications.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>AI analysis powered by Claude Sonnet via backend API</li>
+            <li>Overall score (0-100) with animated score ring</li>
+            <li>Issue severity levels: critical, warning, info</li>
+            <li>Toast notification system for success, error, and info messages</li>
+            <li>Error boundary component for graceful crash recovery</li>
+          </ul>
+        </div>
+        <div>
+          <span class="change-group__label change-group__label--fixed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Fixed
+          </span>
+          <ul class="change-list">
+            <li>Fixed plugin crash when no frames are selected</li>
+            <li>Fixed progress bar not resetting between analyses</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- v0.1.0 -->
+    <article class="release fade-in fade-in-d5" id="v010">
+      <div class="release__dot"></div>
+      <div class="release__header">
+        <span class="release__version">v0.1.0</span>
+        <span class="release__date">January 15, 2026</span>
+      </div>
+      <p class="release__summary">Initial release. Deterministic pre-checks for spacing, alignment, contrast, and font inventory.</p>
+      <div class="changes">
+        <div>
+          <span class="change-group__label change-group__label--added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Added
+          </span>
+          <ul class="change-list">
+            <li>Figma plugin with sandbox + UI architecture</li>
+            <li>Frame selection with multi-frame support</li>
+            <li>Spacing grid check (8px base grid)</li>
+            <li>Pixel alignment check for fractional coordinates</li>
+            <li>WCAG AA/AAA contrast ratio validation</li>
+            <li>Font inventory with consistency analysis</li>
+            <li>Progress bar with step-by-step feedback</li>
+            <li>React-based UI with screen navigation</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">AI Design <b>Reviewer</b></div>
+      <div class="footer__links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./changelog.html" class="active">Changelog</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./security.html">Security</a>
+      </div>
+      <div class="footer__copy">&copy; 2026 AI Design Reviewer. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

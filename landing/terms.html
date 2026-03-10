@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — AI Design Reviewer</title>
+  <meta name="description" content="Terms of Service for AI Design Reviewer. Read the terms governing your use of our Figma design review plugin and related services.">
+  <meta property="og:title" content="Terms of Service — AI Design Reviewer">
+  <meta property="og:description" content="Terms and conditions for using AI Design Reviewer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/terms">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.10);
+      --accent: #8b5cf6;
+      --accent-light: #ede9fe;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 720px;
+      --nav-h: 57px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --dot-color: rgba(15, 23, 42, 0.035);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-alt: #111827;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --accent-light: rgba(139, 92, 246, 0.15);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 32px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--brand);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 16px; height: 16px; }
+    .nav__logo b { color: var(--brand); font-weight: 800; }
+    .nav__back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--brand); }
+    .nav__back svg { width: 16px; height: 16px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 24px 48px;
+      text-align: center;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero__badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero__meta {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .hero__meta time { font-weight: 500; }
+
+    /* ── TOC ─────────────────────────────────────── */
+    .toc {
+      max-width: var(--max-w);
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .toc__box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+    }
+    .toc__title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .toc__list {
+      list-style: none;
+      columns: 2;
+      column-gap: 24px;
+    }
+    @media (max-width: 560px) {
+      .toc__list { columns: 1; }
+    }
+    .toc__list li { break-inside: avoid; }
+    .toc__list a {
+      display: block;
+      padding: 5px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc__list a:hover { color: var(--brand); }
+    .toc__list a::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      margin-right: 10px;
+      vertical-align: middle;
+      transition: background 0.2s;
+    }
+    .toc__list a:hover::before { background: var(--brand); }
+
+    /* ── CONTENT ─────────────────────────────────── */
+    .content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .content h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 56px 0 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      scroll-margin-top: calc(var(--nav-h) + 32px);
+    }
+    .content h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+
+    .content h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 32px 0 10px;
+      color: var(--text);
+    }
+
+    .content p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .content ul, .content ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+    .content li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content li::marker { color: var(--text-light); }
+
+    .content strong { color: var(--text); font-weight: 600; }
+
+    .content a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .content a:hover { text-decoration: underline; }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--brand-light);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .highlight strong { color: var(--text); }
+
+    /* Warning box */
+    .warning {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid #f59e0b;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .warning strong { color: var(--text); }
+
+    /* Numbered sections */
+    .content ol.sections {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: section;
+    }
+    .content ol.sections > li {
+      counter-increment: section;
+      padding-left: 32px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .content ol.sections > li::before {
+      content: counter(section) ".";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 14px;
+    }
+
+    /* Plan comparison table */
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 24px;
+      font-size: 14px;
+    }
+    .plan-table th {
+      text-align: left;
+      padding: 10px 16px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .plan-table td {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .plan-table tr:hover td { background: var(--bg-alt); }
+
+    @media (max-width: 560px) {
+      .plan-table { font-size: 13px; }
+      .plan-table th, .plan-table td { padding: 8px 10px; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      margin-top: 40px;
+    }
+    .footer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer__brand b { color: var(--brand); font-weight: 800; }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--brand); }
+    .footer__links a.active { color: var(--brand); font-weight: 600; }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .fade-in-delay-1 { animation-delay: 0.1s; }
+    .fade-in-delay-2 { animation-delay: 0.2s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">
+        <span class="nav__logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1.5" width="12" height="3" rx="1" fill="#fff"/>
+            <rect x="2" y="6.5" width="9" height="3" rx="1" fill="#fff" opacity=".75"/>
+            <rect x="2" y="11.5" width="12" height="3" rx="1" fill="#fff" opacity=".55"/>
+          </svg>
+        </span>
+        AI Design <b>Reviewer</b>
+      </a>
+      <a href="./index.html" class="nav__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero__badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      Legal
+    </div>
+    <h1>Terms of Service</h1>
+    <p class="hero__meta">Last updated: <time datetime="2026-03-01">March 1, 2026</time></p>
+  </header>
+
+  <!-- Table of Contents -->
+  <div class="toc fade-in fade-in-delay-1">
+    <div class="toc__box">
+      <div class="toc__title">On this page</div>
+      <ol class="toc__list">
+        <li><a href="#acceptance">Acceptance of Terms</a></li>
+        <li><a href="#description">Service Description</a></li>
+        <li><a href="#accounts">Accounts &amp; API Keys</a></li>
+        <li><a href="#plans">Plans &amp; Billing</a></li>
+        <li><a href="#acceptable-use">Acceptable Use</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#your-content">Your Content &amp; Data</a></li>
+        <li><a href="#ai-output">AI-Generated Output</a></li>
+        <li><a href="#availability">Service Availability</a></li>
+        <li><a href="#disclaimers">Disclaimers</a></li>
+        <li><a href="#liability">Limitation of Liability</a></li>
+        <li><a href="#indemnification">Indemnification</a></li>
+        <li><a href="#termination">Termination</a></li>
+        <li><a href="#changes">Changes to Terms</a></li>
+        <li><a href="#governing-law">Governing Law</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <article class="content fade-in fade-in-delay-2">
+
+    <h2 id="acceptance">1. Acceptance of Terms</h2>
+    <p>By installing, accessing, or using the AI Design Reviewer plugin ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you are using the Service on behalf of an organization, you represent that you have the authority to bind that organization to these Terms.</p>
+    <p>If you do not agree to these Terms, do not install or use the plugin.</p>
+
+    <div class="highlight">
+      <strong>Plain English:</strong> By using AI Design Reviewer, you're agreeing to these rules. If you're using it for your company, make sure you're allowed to agree on their behalf.
+    </div>
+
+    <h2 id="description">2. Service Description</h2>
+    <p>AI Design Reviewer is a Figma plugin that provides automated design analysis and review. The Service includes:</p>
+    <ul>
+      <li><strong>Deterministic pre-checks</strong> — Automated checks for spacing consistency, pixel alignment, color contrast (WCAG), and font inventory, executed locally in your browser.</li>
+      <li><strong>AI-powered analysis</strong> — Visual hierarchy, layout quality, component consistency, and general UX evaluation powered by Google's Gemini AI.</li>
+      <li><strong>Canvas annotations</strong> — The ability to overlay issue markers directly on your Figma canvas.</li>
+      <li><strong>Export &amp; reporting</strong> — Exporting analysis results as Markdown reports.</li>
+      <li><strong>Review history</strong> — Server-side storage of past analysis results (Pro and Team plans).</li>
+      <li><strong>REST API &amp; webhooks</strong> — Programmatic access to analysis functionality and event notifications.</li>
+    </ul>
+
+    <h2 id="accounts">3. Accounts &amp; API Keys</h2>
+    <p>To use the Service beyond basic pre-checks, you must create an account and obtain an API key. You agree to:</p>
+    <ul>
+      <li>Provide accurate and complete registration information.</li>
+      <li>Keep your API key confidential and not share it with unauthorized parties.</li>
+      <li>Notify us immediately at <a href="mailto:security@aidesignreviewer.com">security@aidesignreviewer.com</a> if you suspect unauthorized use of your API key.</li>
+      <li>Accept responsibility for all activity that occurs under your account.</li>
+    </ul>
+    <p>We reserve the right to disable any API key or account that we reasonably believe has been compromised or is being used in violation of these Terms.</p>
+
+    <h2 id="plans">4. Plans &amp; Billing</h2>
+    <p>The Service is offered under the following plans:</p>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>Price</th>
+          <th>Reviews/Month</th>
+          <th>Features</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Free</strong></td>
+          <td>$0</td>
+          <td>10</td>
+          <td>3 categories, Gemini Flash</td>
+        </tr>
+        <tr>
+          <td><strong>Pro</strong></td>
+          <td>$12/mo</td>
+          <td>200</td>
+          <td>All 8 categories, annotations, export, history</td>
+        </tr>
+        <tr>
+          <td><strong>Team</strong></td>
+          <td>$8/user/mo</td>
+          <td>Unlimited</td>
+          <td>All Pro features + shared history, team management</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Billing Terms</h3>
+    <ul>
+      <li>Pro and Team plans are billed monthly. Payment is processed through Stripe.</li>
+      <li>All new Pro accounts receive a <strong>7-day free trial</strong>. No credit card is required for the trial.</li>
+      <li>Prices are in USD and exclude applicable taxes. Taxes are calculated and applied at checkout based on your location.</li>
+      <li>You may upgrade, downgrade, or cancel your plan at any time through the plugin settings or billing portal.</li>
+      <li>When you cancel, you retain access to paid features until the end of your current billing period.</li>
+      <li>Unused reviews do not roll over to the next billing period.</li>
+    </ul>
+
+    <h3>Refund Policy</h3>
+    <p>We offer a full refund within 14 days of your first paid subscription if you are not satisfied with the Service. After the initial 14 days, subscriptions are non-refundable for the current billing period. Contact <a href="mailto:hello@aidesignreviewer.com">hello@aidesignreviewer.com</a> for refund requests.</p>
+
+    <h2 id="acceptable-use">5. Acceptable Use</h2>
+    <p>You agree to use the Service only for its intended purpose: reviewing and improving your design work. You must not:</p>
+    <ul>
+      <li><strong>Abuse rate limits</strong> — Circumvent, override, or attempt to bypass API rate limits or usage quotas.</li>
+      <li><strong>Reverse engineer</strong> — Attempt to decompile, reverse engineer, or extract the source code of the plugin or backend systems.</li>
+      <li><strong>Redistribute</strong> — Resell, sublicense, or redistribute access to the Service without our written permission.</li>
+      <li><strong>Automated scraping</strong> — Use bots, scripts, or automated tools to access the Service in a way that exceeds normal human usage.</li>
+      <li><strong>Submit harmful content</strong> — Upload designs that contain malware, illegal content, or content intended to exploit the AI system.</li>
+      <li><strong>Share API keys</strong> — Share your API key with individuals or services not authorized under your account or plan.</li>
+      <li><strong>Impersonate</strong> — Misrepresent your identity or affiliation when using the Service.</li>
+    </ul>
+
+    <div class="warning">
+      <strong>Enforcement:</strong> Violation of these acceptable use policies may result in immediate suspension or termination of your account without notice. Serious violations may be reported to appropriate authorities.
+    </div>
+
+    <h2 id="ip">6. Intellectual Property</h2>
+    <h3>Our IP</h3>
+    <p>The AI Design Reviewer plugin, backend services, documentation, branding, and website are owned by AI Design Reviewer and are protected by applicable intellectual property laws. These Terms do not grant you any rights to our trademarks, logos, or brand assets.</p>
+
+    <h3>Your IP</h3>
+    <p>You retain full ownership of your designs, screenshots, and any other content you submit to the Service. We claim no intellectual property rights over your design work.</p>
+
+    <h3>Feedback</h3>
+    <p>If you voluntarily provide feedback, suggestions, or feature requests, you grant us a non-exclusive, royalty-free, perpetual license to use that feedback to improve the Service. This does not apply to your design content — only to product feedback.</p>
+
+    <h2 id="your-content">7. Your Content &amp; Data</h2>
+    <p>When you use the Service, you may submit design screenshots and metadata for analysis. By doing so, you confirm that:</p>
+    <ul>
+      <li>You have the right to submit the design content (it's your work, or you have permission to use it).</li>
+      <li>You grant us a limited, temporary license to process the content solely for the purpose of providing the analysis service.</li>
+      <li>This license terminates immediately upon completion of the analysis (typically within 30 seconds).</li>
+    </ul>
+    <p>For detailed information on how we handle your data, please see our <a href="./privacy.html">Privacy Policy</a>.</p>
+
+    <h2 id="ai-output">8. AI-Generated Output</h2>
+    <p>The AI analysis results, scores, and suggestions provided by the Service are generated by artificial intelligence (Google's Gemini) and should be understood as follows:</p>
+    <ul>
+      <li><strong>Advisory only</strong> — AI output is a recommendation, not an authoritative judgment. You are responsible for evaluating and acting on (or ignoring) the results.</li>
+      <li><strong>Not guaranteed accurate</strong> — AI analysis may contain errors, false positives, or miss genuine issues. We do not guarantee the accuracy, completeness, or fitness of AI-generated feedback.</li>
+      <li><strong>Not a substitute for human review</strong> — The Service is designed to augment, not replace, human design review processes.</li>
+      <li><strong>Scores are relative</strong> — The 0-100 scoring system provides a relative quality indicator, not an absolute measure of design quality.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>In short:</strong> Our AI gives helpful suggestions, but you're the designer. Use the results as one input in your design process, not as the final word.
+    </div>
+
+    <h2 id="availability">9. Service Availability</h2>
+    <p>We strive to keep the Service available 24/7, but we do not guarantee uninterrupted access. The Service may be temporarily unavailable due to:</p>
+    <ul>
+      <li>Scheduled maintenance (we will provide advance notice when possible).</li>
+      <li>Infrastructure failures or third-party service outages (e.g., Gemini API downtime).</li>
+      <li>Force majeure events beyond our reasonable control.</li>
+      <li>Security incidents requiring immediate response.</li>
+    </ul>
+    <p>The plugin is designed to gracefully handle backend unavailability — deterministic pre-checks will continue to work even if the AI backend is unreachable.</p>
+
+    <h2 id="disclaimers">10. Disclaimers</h2>
+    <p>THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO:</p>
+    <ul>
+      <li>Warranties of merchantability or fitness for a particular purpose.</li>
+      <li>Warranties that the Service will be uninterrupted, error-free, or secure.</li>
+      <li>Warranties regarding the accuracy or reliability of AI-generated analysis.</li>
+      <li>Warranties that the Service will meet your specific requirements.</li>
+    </ul>
+    <p>You use the Service at your own risk. We are not responsible for design decisions you make based on AI analysis results.</p>
+
+    <h2 id="liability">11. Limitation of Liability</h2>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:</p>
+    <ul>
+      <li>AI Design Reviewer shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service.</li>
+      <li>Our total aggregate liability for any claims arising from or related to the Service shall not exceed the total amount you paid us in the 12 months preceding the claim, or $100 USD, whichever is greater.</li>
+      <li>This limitation applies regardless of the theory of liability (contract, tort, strict liability, or otherwise).</li>
+    </ul>
+    <p>Some jurisdictions do not allow the exclusion or limitation of certain damages. In such jurisdictions, our liability is limited to the maximum extent permitted by law.</p>
+
+    <h2 id="indemnification">12. Indemnification</h2>
+    <p>You agree to indemnify, defend, and hold harmless AI Design Reviewer, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, costs, and expenses (including reasonable attorney's fees) arising from:</p>
+    <ul>
+      <li>Your use of the Service in violation of these Terms.</li>
+      <li>Your violation of any applicable law or regulation.</li>
+      <li>Your infringement of any third party's intellectual property or privacy rights.</li>
+      <li>Content you submit to the Service that you do not have the right to use.</li>
+    </ul>
+
+    <h2 id="termination">13. Termination</h2>
+    <h3>By You</h3>
+    <p>You may stop using the Service at any time by uninstalling the plugin and, if applicable, canceling your subscription. You may request complete account deletion by contacting us at <a href="mailto:hello@aidesignreviewer.com">hello@aidesignreviewer.com</a>.</p>
+
+    <h3>By Us</h3>
+    <p>We may suspend or terminate your access to the Service if:</p>
+    <ul>
+      <li>You violate these Terms or the Acceptable Use policies.</li>
+      <li>Your use of the Service poses a security risk or may harm other users.</li>
+      <li>We are required to do so by law or regulation.</li>
+      <li>We discontinue the Service entirely (with at least 30 days' advance notice to paid users).</li>
+    </ul>
+
+    <h3>Effect of Termination</h3>
+    <p>Upon termination, your right to use the Service ceases immediately. Sections of these Terms that by their nature should survive termination (including Intellectual Property, Disclaimers, Limitation of Liability, Indemnification, and Governing Law) will continue to apply.</p>
+
+    <h2 id="changes">14. Changes to Terms</h2>
+    <p>We may modify these Terms at any time. When we make material changes:</p>
+    <ul>
+      <li>We will update the "Last updated" date at the top of this page.</li>
+      <li>We will notify existing paid users via email at least 14 days before the changes take effect.</li>
+      <li>If you disagree with the changes, you may cancel your subscription before the changes take effect.</li>
+    </ul>
+    <p>Continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p>
+
+    <h2 id="governing-law">15. Governing Law</h2>
+    <p>These Terms are governed by and construed in accordance with the laws of the State of Delaware, United States, without regard to conflict of law principles.</p>
+    <p>Any disputes arising under these Terms that cannot be resolved through good-faith negotiation shall be resolved through binding arbitration administered by the American Arbitration Association (AAA) under its Commercial Arbitration Rules. The arbitration shall take place in Delaware, and the language shall be English.</p>
+    <p>Nothing in this section prevents either party from seeking injunctive relief in a court of competent jurisdiction to prevent irreparable harm.</p>
+
+    <h2 id="contact">16. Contact</h2>
+    <p>For questions about these Terms of Service, please contact us:</p>
+    <ul>
+      <li><strong>General:</strong> <a href="mailto:hello@aidesignreviewer.com">hello@aidesignreviewer.com</a></li>
+      <li><strong>Legal:</strong> <a href="mailto:legal@aidesignreviewer.com">legal@aidesignreviewer.com</a></li>
+      <li><strong>Security:</strong> <a href="mailto:security@aidesignreviewer.com">security@aidesignreviewer.com</a></li>
+    </ul>
+
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">AI Design <b>Reviewer</b></div>
+      <div class="footer__links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html" class="active">Terms</a>
+        <a href="./security.html">Security</a>
+      </div>
+      <div class="footer__copy">&copy; 2026 AI Design Reviewer. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

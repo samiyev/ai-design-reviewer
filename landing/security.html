@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security — AI Design Reviewer</title>
+  <meta name="description" content="Security practices, architecture, and vulnerability disclosure policy for AI Design Reviewer.">
+  <meta property="og:title" content="Security — AI Design Reviewer">
+  <meta property="og:description" content="How we protect your data and our security practices.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/security">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.10);
+      --accent: #8b5cf6;
+      --accent-light: #ede9fe;
+      --success: #22c55e;
+      --success-light: rgba(34,197,94,0.08);
+      --warning: #f59e0b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 720px;
+      --nav-h: 57px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --dot-color: rgba(15, 23, 42, 0.035);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-alt: #111827;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --accent-light: rgba(139, 92, 246, 0.15);
+        --success-light: rgba(34,197,94,0.12);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 32px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--brand);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 16px; height: 16px; }
+    .nav__logo b { color: var(--brand); font-weight: 800; }
+    .nav__back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--brand); }
+    .nav__back svg { width: 16px; height: 16px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 24px 48px;
+      text-align: center;
+    }
+    .hero__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--brand-light) 0%, var(--accent-light) 100%);
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero__icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--brand);
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero__desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── CONTENT ─────────────────────────────────── */
+    .content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .content h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 56px 0 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      scroll-margin-top: calc(var(--nav-h) + 32px);
+    }
+    .content h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+
+    .content h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 32px 0 10px;
+      color: var(--text);
+    }
+
+    .content p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .content ul, .content ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+    .content li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content li::marker { color: var(--text-light); }
+    .content strong { color: var(--text); font-weight: 600; }
+    .content a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .content a:hover { text-decoration: underline; }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--brand-light);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .highlight strong { color: var(--text); }
+
+    /* ── SECURITY CARDS ─────────────────────────── */
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0 32px;
+    }
+    @media (max-width: 560px) {
+      .sec-grid { grid-template-columns: 1fr; }
+    }
+    .sec-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .sec-card:hover { border-color: var(--brand); box-shadow: 0 0 16px rgba(13, 153, 255, 0.1); }
+    .sec-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+    .sec-card__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .sec-card__desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── DATA FLOW DIAGRAM ──────────────────────── */
+    .flow {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin: 28px 0;
+      overflow-x: auto;
+    }
+    .flow__diagram {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 560px;
+      justify-content: center;
+    }
+    .flow__node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .flow__node-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .flow__node-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .flow__node--highlight {
+      border-color: var(--brand);
+      background: var(--brand-light);
+    }
+    .flow__node--highlight .flow__node-label { color: var(--brand); }
+    .flow__arrow {
+      color: var(--text-light);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .flow__arrow-label {
+      font-size: 10px;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .flow__arrow-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── DISCLOSURE BOX ─────────────────────────── */
+    .disclosure {
+      background: var(--success-light);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin: 28px 0;
+    }
+    .disclosure__title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .disclosure__title svg { width: 22px; height: 22px; stroke: var(--success); }
+    .disclosure__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .disclosure__steps {
+      list-style: none;
+      counter-reset: step;
+    }
+    .disclosure__steps li {
+      counter-increment: step;
+      padding-left: 32px;
+      position: relative;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .disclosure__steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--success);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .disclosure__email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .disclosure__email:hover {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-glow);
+      text-decoration: none;
+    }
+    .disclosure__email svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      margin-top: 40px;
+    }
+    .footer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer__brand b { color: var(--brand); font-weight: 800; }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--brand); }
+    .footer__links a.active { color: var(--brand); font-weight: 600; }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .fade-in-d1 { animation-delay: 0.1s; }
+    .fade-in-d2 { animation-delay: 0.2s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">
+        <span class="nav__logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1.5" width="12" height="3" rx="1" fill="#fff"/>
+            <rect x="2" y="6.5" width="9" height="3" rx="1" fill="#fff" opacity=".75"/>
+            <rect x="2" y="11.5" width="12" height="3" rx="1" fill="#fff" opacity=".55"/>
+          </svg>
+        </span>
+        AI Design <b>Reviewer</b>
+      </a>
+      <a href="./index.html" class="nav__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
+    <h1>Security</h1>
+    <p class="hero__desc">How we protect your design data, our security architecture, and how to report vulnerabilities.</p>
+  </header>
+
+  <!-- Content -->
+  <article class="content fade-in fade-in-d1">
+
+    <h2 id="overview">Security Overview</h2>
+    <p>Security is foundational to AI Design Reviewer. Designers trust us with screenshots of unreleased products, internal tools, and confidential client work. We take that trust seriously.</p>
+
+    <div class="highlight">
+      <strong>Core principle:</strong> We process your design data transiently and never store it. Screenshots exist in server memory for ~30 seconds during AI analysis, then are permanently discarded. No disk writes, no backups, no caches.
+    </div>
+
+    <div class="sec-grid">
+      <div class="sec-card">
+        <div class="sec-card__icon" style="background: var(--brand-light);">&#x1F512;</div>
+        <div class="sec-card__title">Encryption in Transit</div>
+        <div class="sec-card__desc">All data transmitted over HTTPS with TLS 1.2+. No plaintext communication, ever.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-card__icon" style="background: var(--accent-light);">&#x1F6E1;&#xFE0F;</div>
+        <div class="sec-card__title">Input Validation</div>
+        <div class="sec-card__desc">Every API input validated with Zod schemas. Malformed or oversized payloads are rejected.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-card__icon" style="background: var(--success-light);">&#x26A1;</div>
+        <div class="sec-card__title">Rate Limiting</div>
+        <div class="sec-card__desc">Per-key and per-IP rate limits prevent abuse, brute-force, and resource exhaustion.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-card__icon" style="background: rgba(245,158,11,0.08);">&#x1F511;</div>
+        <div class="sec-card__title">API Key Hashing</div>
+        <div class="sec-card__desc">API keys are hashed (bcrypt) before storage. We cannot retrieve your raw key.</div>
+      </div>
+    </div>
+
+    <h2 id="architecture">Security Architecture</h2>
+    <p>Understanding how data flows through our system helps explain why your designs are safe:</p>
+
+    <div class="flow">
+      <div class="flow__diagram">
+        <div class="flow__node">
+          <div class="flow__node-label">Client</div>
+          <div class="flow__node-name">Figma Plugin</div>
+        </div>
+        <div class="flow__arrow-group">
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__arrow-label">HTTPS<br>TLS 1.2+</span>
+        </div>
+        <div class="flow__node flow__node--highlight">
+          <div class="flow__node-label">Backend</div>
+          <div class="flow__node-name">API Server</div>
+        </div>
+        <div class="flow__arrow-group">
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__arrow-label">Encrypted<br>API call</span>
+        </div>
+        <div class="flow__node">
+          <div class="flow__node-label">AI Provider</div>
+          <div class="flow__node-name">Google Gemini</div>
+        </div>
+        <div class="flow__arrow-group">
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__arrow-label">Results<br>only</span>
+        </div>
+        <div class="flow__node flow__node--highlight">
+          <div class="flow__node-label">Response</div>
+          <div class="flow__node-name">Plugin UI</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Plugin Layer (Figma Sandbox)</h3>
+    <ul>
+      <li>Pre-checks (spacing, alignment, contrast) run <strong>entirely in-browser</strong> inside Figma's plugin sandbox. No network requests.</li>
+      <li>The plugin only sends data when you explicitly click "Analyze" and have enabled AI-powered categories.</li>
+      <li>API key is stored in Figma's local client storage — it never leaves your machine except in API request headers.</li>
+    </ul>
+
+    <h3>Backend Layer (API Server)</h3>
+    <ul>
+      <li><strong>Authentication</strong> — Every request requires a valid API key. Keys are validated against hashed values in the database.</li>
+      <li><strong>Input validation</strong> — All payloads are validated with Zod schemas. Oversized images, invalid JSON, and unexpected fields are rejected with descriptive errors.</li>
+      <li><strong>Rate limiting</strong> — Per-key limits (based on plan tier) and per-IP limits prevent abuse. Limits reset on a rolling window.</li>
+      <li><strong>No persistent design storage</strong> — Screenshots and scene graphs are held in Node.js process memory during the API call. Once the response is sent, references are released for garbage collection.</li>
+      <li><strong>CORS</strong> — Strict origin validation. Only requests from Figma plugin origins and authorized domains are accepted.</li>
+    </ul>
+
+    <h3>AI Provider Layer (Google Gemini)</h3>
+    <ul>
+      <li>We use Google's Gemini API with <strong>paid API terms</strong>, which explicitly state that inputs and outputs are not used for model training.</li>
+      <li>Data sent to Google is processed under their <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">API Terms of Service</a> and is not retained beyond the API request lifecycle.</li>
+      <li>We use Google's API data processing configurations that minimize retention.</li>
+    </ul>
+
+    <h2 id="practices">Security Practices</h2>
+
+    <h3>Development</h3>
+    <ul>
+      <li><strong>Dependency management</strong> — Dependencies are regularly audited with <code>npm audit</code>. Critical vulnerabilities are patched within 48 hours.</li>
+      <li><strong>Code review</strong> — All changes go through pull request review. Security-sensitive changes require explicit security review.</li>
+      <li><strong>Type safety</strong> — The entire codebase is TypeScript with strict mode. Runtime validation uses Zod for all external inputs.</li>
+      <li><strong>Pre-commit hooks</strong> — Linting and type checking run before every commit via Husky + lint-staged.</li>
+    </ul>
+
+    <h3>Infrastructure</h3>
+    <ul>
+      <li><strong>Containerized deployment</strong> — Backend runs in Docker containers with minimal base images and no root access.</li>
+      <li><strong>Environment isolation</strong> — Secrets are stored in environment variables, never in code or config files.</li>
+      <li><strong>Logging</strong> — Request logs capture metadata (timestamps, response codes, latency) but never log request bodies, screenshots, or API keys.</li>
+      <li><strong>Backups</strong> — Account and billing data is backed up daily with encryption at rest. Design data is never backed up (because it's never stored).</li>
+    </ul>
+
+    <h3>Webhook Security</h3>
+    <ul>
+      <li>All webhook payloads are signed with <strong>HMAC-SHA256</strong> using a per-account secret.</li>
+      <li>Recipients should verify the <code>X-Signature-256</code> header before processing any webhook payload.</li>
+      <li>Webhooks are delivered over HTTPS only. HTTP endpoints are rejected.</li>
+      <li>Failed deliveries are retried up to 3 times with exponential backoff.</li>
+    </ul>
+
+    <h2 id="data-handling">Data Handling Summary</h2>
+
+    <table style="width:100%;border-collapse:collapse;margin:20px 0 24px;font-size:14px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:10px 16px;background:var(--bg-alt);border:1px solid var(--border);font-weight:600;font-size:13px;color:var(--text);">Data Type</th>
+          <th style="text-align:left;padding:10px 16px;background:var(--bg-alt);border:1px solid var(--border);font-weight:600;font-size:13px;color:var(--text);">Location</th>
+          <th style="text-align:left;padding:10px 16px;background:var(--bg-alt);border:1px solid var(--border);font-weight:600;font-size:13px;color:var(--text);">Encrypted</th>
+          <th style="text-align:left;padding:10px 16px;background:var(--bg-alt);border:1px solid var(--border);font-weight:600;font-size:13px;color:var(--text);">Retention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Design screenshots</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Memory only</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">TLS in transit</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">~30 seconds</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Scene graph metadata</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Memory only</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">TLS in transit</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">~30 seconds</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">API keys</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Database</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Bcrypt hashed</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Until deletion</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Analysis results</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Database (Pro/Team)</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">At rest + transit</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">90 days</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Plugin settings</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Figma local storage</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Figma-managed</td>
+          <td style="padding:10px 16px;border:1px solid var(--border);color:var(--text-secondary);">Until uninstall</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="disclosure">Vulnerability Disclosure</h2>
+
+    <div class="disclosure">
+      <div class="disclosure__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Responsible Disclosure Program
+      </div>
+      <p class="disclosure__desc">We appreciate security researchers who help us keep AI Design Reviewer safe. If you discover a vulnerability, please follow our responsible disclosure process:</p>
+      <ol class="disclosure__steps">
+        <li>Email your findings to <strong>security@aidesignreviewer.com</strong> with a detailed description of the vulnerability, steps to reproduce, and potential impact.</li>
+        <li>Include your preferred method of contact and (optionally) a PGP key for encrypted communication.</li>
+        <li>Allow us up to <strong>90 days</strong> to investigate and remediate before any public disclosure.</li>
+        <li>Do not access, modify, or delete data belonging to other users during your research.</li>
+        <li>Do not perform denial-of-service attacks or any testing that degrades service for other users.</li>
+      </ol>
+      <a href="mailto:security@aidesignreviewer.com" class="disclosure__email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        security@aidesignreviewer.com
+      </a>
+    </div>
+
+    <h3>What we commit to</h3>
+    <ul>
+      <li><strong>Acknowledgment</strong> — We will acknowledge receipt of your report within 2 business days.</li>
+      <li><strong>Assessment</strong> — We will provide an initial assessment of the report within 5 business days.</li>
+      <li><strong>Resolution</strong> — Critical vulnerabilities will be patched within 7 days. Other issues within 30 days.</li>
+      <li><strong>Credit</strong> — With your permission, we will publicly credit you in our changelog and security advisories.</li>
+      <li><strong>No legal action</strong> — We will not pursue legal action against researchers who follow this responsible disclosure policy.</li>
+    </ul>
+
+    <h3>In scope</h3>
+    <ul>
+      <li>The AI Design Reviewer API backend</li>
+      <li>The Figma plugin (sandbox and UI layers)</li>
+      <li>Authentication and authorization flows</li>
+      <li>Data handling and privacy violations</li>
+      <li>Webhook signature verification bypass</li>
+    </ul>
+
+    <h3>Out of scope</h3>
+    <ul>
+      <li>Vulnerabilities in Figma itself (report to Figma)</li>
+      <li>Vulnerabilities in Google's Gemini API (report to Google)</li>
+      <li>Social engineering attacks against our team</li>
+      <li>Denial-of-service attacks</li>
+      <li>Issues in third-party dependencies with no demonstrated exploit</li>
+    </ul>
+
+    <h2 id="contact">Questions?</h2>
+    <p>For security-related questions or concerns, contact us at <a href="mailto:security@aidesignreviewer.com">security@aidesignreviewer.com</a>. For general inquiries, email <a href="mailto:hello@aidesignreviewer.com">hello@aidesignreviewer.com</a>.</p>
+    <p>For our full data handling practices, see our <a href="./privacy.html">Privacy Policy</a>.</p>
+
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">AI Design <b>Reviewer</b></div>
+      <div class="footer__links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./security.html" class="active">Security</a>
+      </div>
+      <div class="footer__copy">&copy; 2026 AI Design Reviewer. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

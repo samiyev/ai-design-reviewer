@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — AI Design Reviewer</title>
+  <meta name="description" content="Learn how to install, configure, and get the most from AI Design Reviewer — the Figma plugin for automated design critique.">
+  <meta property="og:title" content="Documentation — AI Design Reviewer">
+  <meta property="og:description" content="Complete guide to using the AI Design Reviewer Figma plugin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/docs">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.08);
+      --accent: #8b5cf6;
+      --accent-light: #ede9fe;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --bg: #fafbfc;
+      --bg-page: #ffffff;
+      --bg-code: #f6f8fa;
+      --bg-sidebar: #ffffff;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --text-code: #d63384;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --nav-h: 57px;
+      --sidebar-w: 260px;
+      --max-content: 720px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --dot-color: rgba(15, 23, 42, 0.035);
+      --mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-page: #111827;
+        --bg-code: #1e293b;
+        --bg-sidebar: #111827;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --text-code: #ff7eb6;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --accent-light: rgba(139, 92, 246, 0.15);
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__left { display: flex; align-items: center; gap: 24px; }
+    .nav__logo {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 26px; height: 26px;
+      background: var(--brand);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 14px; height: 14px; }
+    .nav__logo b { color: var(--brand); font-weight: 700; }
+    .nav__sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+    .nav__label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .nav__right { display: flex; align-items: center; gap: 16px; }
+    .nav__link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav__link:hover { color: var(--text); }
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .nav__cta:hover { background: var(--brand-dark); }
+
+    /* ── LAYOUT ──────────────────────────────────────── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 24px 0 40px;
+      z-index: 10;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .sidebar__group { margin-bottom: 28px; }
+    .sidebar__title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-light);
+      padding: 0 24px;
+      margin-bottom: 6px;
+    }
+    .sidebar__link {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 24px;
+      border-left: 2px solid transparent;
+      transition: all 0.12s;
+    }
+    .sidebar__link:hover {
+      color: var(--text);
+      background: var(--brand-glow);
+    }
+    .sidebar__link.active {
+      color: var(--brand);
+      font-weight: 600;
+      border-left-color: var(--brand);
+      background: var(--brand-glow);
+    }
+
+    /* ── MAIN CONTENT ────────────────────────────────── */
+    .content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 40px 48px 80px;
+    }
+    .content__inner {
+      max-width: var(--max-content);
+    }
+
+    /* ── MOBILE SIDEBAR TOGGLE ───────────────────────── */
+    .sidebar-toggle {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 120;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(13, 153, 255, 0.35);
+    }
+    .sidebar-toggle svg { width: 20px; height: 20px; }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 9;
+    }
+
+    /* ── TYPOGRAPHY ───────────────────────────────────── */
+    .doc h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .doc h1 + .doc__lead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .doc h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 56px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .doc h2:first-child { margin-top: 0; }
+    .doc h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 36px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .doc p {
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+    .doc a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+    .doc a:hover { opacity: 0.8; text-decoration: underline; }
+    .doc strong { color: var(--text); font-weight: 600; }
+    .doc ul, .doc ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+    .doc li {
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .doc li strong { color: var(--text); }
+    .doc hr {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+    }
+
+    /* ── CODE ─────────────────────────────────────────── */
+    .doc code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-code);
+      color: var(--text-code);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .doc pre {
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .code-block__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--border-light);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .code-block__copy {
+      padding: 3px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .code-block__copy:hover { background: var(--brand-light); color: var(--brand); border-color: var(--brand); }
+    .code-block pre {
+      margin: 0;
+      padding: 16px 20px;
+      overflow-x: auto;
+      border: none;
+      border-radius: 0;
+    }
+    .code-block code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      white-space: pre;
+      tab-size: 2;
+    }
+    /* Syntax highlights */
+    .code-block .kw { color: #8b5cf6; font-weight: 500; }
+    .code-block .str { color: #22c55e; }
+    .code-block .cm { color: var(--text-light); font-style: italic; }
+    .code-block .num { color: #f59e0b; }
+    .code-block .fn { color: #0d99ff; }
+    .code-block .op { color: var(--text-secondary); }
+    @media (prefers-color-scheme: dark) {
+      .code-block .kw { color: #a78bfa; }
+      .code-block .str { color: #4ade80; }
+      .code-block .fn { color: #38bdf8; }
+    }
+
+    /* ── CALLOUTS ────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .callout__icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .callout__body { flex: 1; min-width: 0; color: var(--text-secondary); }
+    .callout__body strong { font-weight: 600; }
+    .callout--tip {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+    }
+    .callout--tip .callout__icon { background: rgba(34,197,94,0.15); color: var(--success); }
+    .callout--tip strong { color: var(--success); }
+    .callout--warn {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+    }
+    .callout--warn .callout__icon { background: rgba(245,158,11,0.15); color: var(--warning); }
+    .callout--warn strong { color: var(--warning); }
+    .callout--info {
+      background: var(--brand-glow);
+      border: 1px solid rgba(13, 153, 255, 0.12);
+    }
+    .callout--info .callout__icon { background: rgba(13,153,255,0.15); color: var(--brand); }
+    .callout--info strong { color: var(--brand); }
+
+    /* ── STEP LIST ────────────────────────────────────── */
+    .steps { counter-reset: step; margin-bottom: 24px; }
+    .steps__item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+      counter-increment: step;
+    }
+    .steps__item:last-child { border-bottom: none; }
+    .steps__num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps__num::before { content: counter(step); }
+    .steps__body { flex: 1; min-width: 0; }
+    .steps__body strong { display: block; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .steps__body p { color: var(--text-secondary); font-size: 14px; margin-bottom: 0; }
+
+    /* ── TABLE ────────────────────────────────────────── */
+    .doc table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .doc th {
+      text-align: left;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      background: var(--bg-code);
+      border-bottom: 2px solid var(--border);
+    }
+    .doc td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .doc td code { font-size: 12px; }
+
+    /* ── BREADCRUMB ───────────────────────────────────── */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+    .breadcrumb a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .breadcrumb a:hover { color: var(--brand); }
+    .breadcrumb__sep { color: var(--border); }
+    .breadcrumb__current { color: var(--text-secondary); font-weight: 500; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    .doc-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .doc-footer__link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--brand);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .doc-footer__link:hover { opacity: 0.8; }
+    .doc-footer__link--prev { flex-direction: row-reverse; }
+    .doc-footer__meta {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 110; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-toggle { display: flex; }
+      .sidebar-overlay.open { display: block; }
+      .content { margin-left: 0; padding: 32px 24px 60px; }
+      .nav__link:not(.nav__cta) { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .doc h1 { font-size: 26px; }
+      .doc h2 { font-size: 20px; }
+      .content { padding: 24px 16px 60px; }
+      .code-block pre { padding: 12px 14px; }
+      .code-block code { font-size: 12px; }
+      .doc-footer { flex-direction: column; gap: 16px; }
+    }
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <div class="nav__left">
+        <a href="./index.html" class="nav__logo">
+          <span class="nav__logo-icon">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M4 3h8v2H4V3zm0 4h6v2H4V7zm0 4h8v2H4v-2z" fill="#fff"/></svg>
+          </span>
+          AI Design <b>Reviewer</b>
+        </a>
+        <span class="nav__sep"></span>
+        <span class="nav__label">Docs</span>
+      </div>
+      <div class="nav__right">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./index.html#pricing" class="nav__link">Pricing</a>
+        <a href="https://www.figma.com/community/plugin/ai-design-reviewer" class="nav__cta">Install Plugin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__group">
+        <div class="sidebar__title">Getting Started</div>
+        <a href="#installation" class="sidebar__link active" data-nav>Installation</a>
+        <a href="#quick-start" class="sidebar__link" data-nav>Quick Start</a>
+        <a href="#api-key" class="sidebar__link" data-nav>API Key Setup</a>
+      </div>
+      <div class="sidebar__group">
+        <div class="sidebar__title">Features</div>
+        <a href="#categories" class="sidebar__link" data-nav>Review Categories</a>
+        <a href="#scoring" class="sidebar__link" data-nav>Scoring System</a>
+        <a href="#annotations" class="sidebar__link" data-nav>Canvas Annotations</a>
+        <a href="#export" class="sidebar__link" data-nav>Export Reports</a>
+      </div>
+      <div class="sidebar__group">
+        <div class="sidebar__title">Advanced</div>
+        <a href="#api" class="sidebar__link" data-nav>REST API</a>
+        <a href="#webhooks" class="sidebar__link" data-nav>Webhooks</a>
+        <a href="#troubleshooting" class="sidebar__link" data-nav>Troubleshooting</a>
+      </div>
+      <div class="sidebar__group">
+        <div class="sidebar__title">Reference</div>
+        <a href="#plans" class="sidebar__link" data-nav>Plans &amp; Limits</a>
+        <a href="#privacy" class="sidebar__link" data-nav>Privacy &amp; Security</a>
+        <a href="#changelog" class="sidebar__link" data-nav>Changelog</a>
+      </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main content -->
+    <main class="content">
+      <div class="content__inner doc">
+
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Documentation</span>
+        </div>
+
+        <h1>Documentation</h1>
+        <p class="doc__lead">Everything you need to install, configure, and master AI Design Reviewer for Figma.</p>
+
+        <!-- ─── INSTALLATION ───────────────────────── -->
+        <h2 id="installation">Installation</h2>
+        <p>AI Design Reviewer installs as a standard Figma plugin. It works with all Figma plans including Free, Professional, Organization, and Enterprise.</p>
+
+        <div class="steps">
+          <div class="steps__item">
+            <div class="steps__num"></div>
+            <div class="steps__body">
+              <strong>Open Figma Community</strong>
+              <p>Navigate to <a href="https://www.figma.com/community/plugin/ai-design-reviewer">AI Design Reviewer</a> on the Figma Community page.</p>
+            </div>
+          </div>
+          <div class="steps__item">
+            <div class="steps__num"></div>
+            <div class="steps__body">
+              <strong>Click "Install"</strong>
+              <p>The plugin will be added to your Figma workspace immediately. No restart needed.</p>
+            </div>
+          </div>
+          <div class="steps__item">
+            <div class="steps__num"></div>
+            <div class="steps__body">
+              <strong>Run the plugin</strong>
+              <p>Right-click on any frame, go to <strong>Plugins &rarr; AI Design Reviewer</strong>, or use the quick actions menu (<code>Cmd+/</code> on Mac, <code>Ctrl+/</code> on Windows).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--tip">
+          <div class="callout__icon">&#10003;</div>
+          <div class="callout__body">
+            <strong>Tip:</strong> Pin the plugin for faster access. Right-click the plugin name and select "Pin to toolbar."
+          </div>
+        </div>
+
+        <!-- ─── QUICK START ────────────────────────── -->
+        <h2 id="quick-start">Quick Start</h2>
+        <p>Get your first design review in under 30 seconds:</p>
+
+        <ol>
+          <li><strong>Select a frame</strong> on your Figma canvas. The plugin auto-detects your selection.</li>
+          <li><strong>Choose categories</strong> you want to review (spacing, alignment, typography, etc.).</li>
+          <li><strong>Click "Analyze Design"</strong> and wait ~15 seconds for the AI review.</li>
+          <li><strong>Browse issues</strong> sorted by severity. Click any issue to zoom to the affected element.</li>
+          <li><strong>Annotate</strong> (Pro) — click "Show on Canvas" to add numbered issue markers directly to your design.</li>
+        </ol>
+
+        <div class="callout callout--info">
+          <div class="callout__icon">i</div>
+          <div class="callout__body">
+            <strong>Note:</strong> Deterministic checks (spacing grid, alignment, contrast) run instantly in the browser. AI-powered checks (hierarchy, UX, components) require a network call and take approximately 15 seconds.
+          </div>
+        </div>
+
+        <!-- ─── API KEY ────────────────────────────── -->
+        <h2 id="api-key">API Key Setup</h2>
+        <p>To use AI-powered review categories, you need an API key. This authenticates your requests against your plan's quota.</p>
+
+        <h3>Getting your key</h3>
+        <ol>
+          <li>Open the plugin and go to <strong>Settings</strong>.</li>
+          <li>Your API key is generated automatically when you first install. Copy it from the settings screen, or check your email for the welcome message.</li>
+          <li>Paste the key into the API Key field and click <strong>Save</strong>.</li>
+        </ol>
+
+        <h3>Storage &amp; security</h3>
+        <p>Your API key is stored locally in Figma's <code>clientStorage</code>. It is <strong>never</strong> sent to third parties and is only transmitted over HTTPS to our review server.</p>
+
+        <div class="callout callout--warn">
+          <div class="callout__icon">!</div>
+          <div class="callout__body">
+            <strong>Warning:</strong> Do not share your API key publicly. If compromised, regenerate it from the billing portal. The old key will be revoked immediately.
+          </div>
+        </div>
+
+        <!-- ─── CATEGORIES ─────────────────────────── -->
+        <h2 id="categories">Review Categories</h2>
+        <p>Reviews are divided into 8 categories. The first 4 are <strong>deterministic</strong> (instant, rule-based). The last 4 are <strong>AI-powered</strong> (Gemini vision analysis).</p>
+
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Type</th><th>What it checks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Spacing</strong></td><td>Instant</td><td>4/8px grid compliance, irregular gaps, asymmetric padding</td></tr>
+            <tr><td><strong>Alignment</strong></td><td>Instant</td><td>Near-miss alignment between siblings (1-2px offsets)</td></tr>
+            <tr><td><strong>Typography</strong></td><td>Instant</td><td>Font style inventory, excess unique styles (&gt;6 warning)</td></tr>
+            <tr><td><strong>Color</strong></td><td>Instant</td><td>WCAG AA/AAA contrast ratios, color-only indicators</td></tr>
+            <tr><td><strong>Visual Hierarchy</strong></td><td>AI</td><td>Focal points, CTA prominence, visual weight distribution</td></tr>
+            <tr><td><strong>Layout</strong></td><td>AI</td><td>Auto-layout usage, nesting depth, responsive readiness</td></tr>
+            <tr><td><strong>Components</strong></td><td>AI</td><td>Detached instances, single-use components, consolidation</td></tr>
+            <tr><td><strong>General UX</strong></td><td>AI</td><td>Touch targets, information density, scannability</td></tr>
+          </tbody>
+        </table>
+
+        <p>Free plan users have access to <strong>Spacing, Alignment, and Typography</strong>. Pro and Team plans unlock all 8 categories.</p>
+
+        <!-- ─── SCORING ────────────────────────────── -->
+        <h2 id="scoring">Scoring System</h2>
+        <p>Each review produces an <strong>overall score</strong> (0-100) and individual category scores. The overall score is a weighted average:</p>
+
+        <div class="code-block">
+          <div class="code-block__header">
+            <span>scoring-formula</span>
+          </div>
+          <pre><code><span class="cm">// Weight by issue severity</span>
+<span class="kw">critical</span>  <span class="op">=</span> <span class="num">-15</span> points per issue
+<span class="kw">warning</span>   <span class="op">=</span>  <span class="num">-8</span> points per issue
+<span class="kw">info</span>      <span class="op">=</span>  <span class="num">-3</span> points per issue
+
+<span class="cm">// Score formula</span>
+<span class="fn">score</span> <span class="op">=</span> <span class="fn">max</span>(<span class="num">0</span>, <span class="num">100</span> <span class="op">-</span> <span class="fn">sum</span>(severity_penalties))</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Score</th><th>Rating</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>90-100</strong></td><td style="color: var(--success)">Excellent</td><td>Production-ready. Minor polish suggestions only.</td></tr>
+            <tr><td><strong>70-89</strong></td><td style="color: var(--brand)">Good</td><td>Solid foundation with a few areas to improve.</td></tr>
+            <tr><td><strong>50-69</strong></td><td style="color: var(--warning)">Fair</td><td>Noticeable issues. Worth fixing before handoff.</td></tr>
+            <tr><td><strong>0-49</strong></td><td style="color: var(--error)">Needs work</td><td>Significant problems found. Review recommended.</td></tr>
+          </tbody>
+        </table>
+
+        <!-- ─── ANNOTATIONS ────────────────────────── -->
+        <h2 id="annotations">Canvas Annotations</h2>
+        <p>Pro and Team plan users can overlay issue markers directly on the Figma canvas. Each annotation includes:</p>
+        <ul>
+          <li>A <strong>numbered badge</strong> matching the issue index</li>
+          <li>A <strong>colored severity bar</strong> (red/yellow/blue)</li>
+          <li>The issue <strong>title</strong> as hover text</li>
+        </ul>
+        <p>Click <strong>"Show on Canvas"</strong> in the results screen to create annotations. Use <strong>"Clear"</strong> to remove them all at once.</p>
+
+        <div class="callout callout--tip">
+          <div class="callout__icon">&#10003;</div>
+          <div class="callout__body">
+            <strong>Tip:</strong> Annotations are placed in a dedicated <code>AI Review Annotations</code> group at the top of your frame. Lock this group to prevent accidental editing while you work on fixes.
+          </div>
+        </div>
+
+        <!-- ─── EXPORT ─────────────────────────────── -->
+        <h2 id="export">Export Reports</h2>
+        <p>Generate a Markdown report of your review results, ready to paste into Notion, GitHub Issues, Slack, or any documentation tool.</p>
+        <p>Click <strong>"Export"</strong> in the results screen. The report is copied to your clipboard and includes:</p>
+        <ul>
+          <li>Overall score and category breakdown</li>
+          <li>Each issue with severity, category, description, and suggestion</li>
+          <li>Timestamp and frame metadata</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-block__header">
+            <span>example-report.md</span>
+            <button class="code-block__copy" data-copy>Copy</button>
+          </div>
+          <pre><code><span class="cm"># AI Design Review — LoginScreen</span>
+<span class="cm">## Score: 78/100</span>
+
+<span class="kw">| Category</span>    <span class="kw">| Score |</span>
+<span class="op">|-------------|-------|</span>
+| Spacing     | 85    |
+| Alignment   | 72    |
+| Typography  | 90    |
+| Color       | 65    |
+
+<span class="cm">### Issues (4)</span>
+<span class="kw">1.</span> <span class="str">[CRITICAL]</span> Contrast ratio 2.8:1 on header
+<span class="kw">2.</span> <span class="str">[WARNING]</span>  Irregular 7px gap between cards
+<span class="kw">3.</span> <span class="str">[WARNING]</span>  8 unique text styles detected
+<span class="kw">4.</span> <span class="str">[INFO]</span>     Cards misaligned by 2px</code></pre>
+        </div>
+
+        <!-- ─── API ────────────────────────────────── -->
+        <h2 id="api">REST API</h2>
+        <p>For CI/CD integration or custom tooling, you can call the review API directly.</p>
+
+        <div class="code-block">
+          <div class="code-block__header">
+            <span>curl</span>
+            <button class="code-block__copy" data-copy>Copy</button>
+          </div>
+          <pre><code><span class="fn">curl</span> <span class="op">-X</span> POST https://api.aidesignreviewer.com/v1/review \
+  <span class="op">-H</span> <span class="str">"Authorization: Bearer YOUR_API_KEY"</span> \
+  <span class="op">-H</span> <span class="str">"Content-Type: application/json"</span> \
+  <span class="op">-d</span> <span class="str">'{
+    "sceneGraph": { ... },
+    "screenshot": "data:image/png;base64,...",
+    "categories": ["spacing", "alignment", "color"]
+  }'</span></code></pre>
+        </div>
+
+        <p>The response returns the same <code>AnalysisResult</code> object the plugin UI receives:</p>
+
+        <div class="code-block">
+          <div class="code-block__header">
+            <span>response.json</span>
+            <button class="code-block__copy" data-copy>Copy</button>
+          </div>
+          <pre><code>{
+  <span class="str">"overallScore"</span>: <span class="num">78</span>,
+  <span class="str">"categoryScores"</span>: { <span class="str">"spacing"</span>: <span class="num">85</span>, <span class="str">"color"</span>: <span class="num">65</span> },
+  <span class="str">"issues"</span>: [
+    {
+      <span class="str">"id"</span>: <span class="str">"iss_01"</span>,
+      <span class="str">"severity"</span>: <span class="str">"critical"</span>,
+      <span class="str">"category"</span>: <span class="str">"color"</span>,
+      <span class="str">"title"</span>: <span class="str">"Contrast ratio 2.8:1 on header"</span>,
+      <span class="str">"description"</span>: <span class="str">"WCAG AA requires 4.5:1..."</span>,
+      <span class="str">"suggestion"</span>: <span class="str">"Darken text to #1a1a1a"</span>,
+      <span class="str">"nodeId"</span>: <span class="str">"123:456"</span>
+    }
+  ],
+  <span class="str">"summary"</span>: <span class="str">"Good foundation with contrast issues."</span>
+}</code></pre>
+        </div>
+
+        <!-- ─── WEBHOOKS ───────────────────────────── -->
+        <h2 id="webhooks">Webhooks</h2>
+        <p>Team plan users can configure webhooks to receive review results automatically. Useful for posting to Slack, triggering CI checks, or syncing with project management tools.</p>
+
+        <div class="code-block">
+          <div class="code-block__header">
+            <span>webhook-payload</span>
+          </div>
+          <pre><code>{
+  <span class="str">"event"</span>: <span class="str">"review.completed"</span>,
+  <span class="str">"timestamp"</span>: <span class="str">"2026-03-01T12:00:00Z"</span>,
+  <span class="str">"data"</span>: {
+    <span class="str">"reviewId"</span>: <span class="str">"rev_abc123"</span>,
+    <span class="str">"overallScore"</span>: <span class="num">78</span>,
+    <span class="str">"issueCount"</span>: <span class="num">4</span>,
+    <span class="str">"frameName"</span>: <span class="str">"LoginScreen"</span>,
+    <span class="str">"user"</span>: <span class="str">"designer@company.com"</span>
+  },
+  <span class="str">"signature"</span>: <span class="str">"sha256=..."</span>
+}</code></pre>
+        </div>
+        <p>Webhooks are signed with HMAC-SHA256. Verify the <code>signature</code> header against your webhook secret before processing.</p>
+
+        <!-- ─── TROUBLESHOOTING ────────────────────── -->
+        <h2 id="troubleshooting">Troubleshooting</h2>
+
+        <h3>"No frame selected"</h3>
+        <p>Make sure you have a <strong>top-level frame</strong> selected on the canvas. Groups, components inside frames, and individual layers are not supported — select the parent frame instead.</p>
+
+        <h3>"AI analysis failed"</h3>
+        <p>This usually means a network error or timeout. Check that:</p>
+        <ul>
+          <li>Your API key is valid and not expired</li>
+          <li>You haven't exceeded your plan's monthly review limit</li>
+          <li>Your network allows HTTPS connections to <code>api.aidesignreviewer.com</code></li>
+        </ul>
+        <p>The plugin will still show <strong>instant pre-check results</strong> even when AI analysis fails.</p>
+
+        <h3>"Annotations not appearing"</h3>
+        <p>Check that you're on a Pro or Team plan. Free plan users see a locked "Show on Canvas (Pro)" button. Also ensure the target frame isn't locked or inside a locked group.</p>
+
+        <!-- ─── PLANS ──────────────────────────────── -->
+        <h2 id="plans">Plans &amp; Limits</h2>
+
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Free</th><th>Pro ($12/mo)</th><th>Team ($8/user/mo)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reviews per month</td><td>10</td><td>200</td><td>Unlimited</td></tr>
+            <tr><td>Categories</td><td>3</td><td>All 8</td><td>All 8</td></tr>
+            <tr><td>AI model</td><td>Gemini Flash</td><td>Gemini Pro</td><td>Gemini Pro</td></tr>
+            <tr><td>Canvas annotations</td><td>&mdash;</td><td>&#10003;</td><td>&#10003;</td></tr>
+            <tr><td>Export reports</td><td>&mdash;</td><td>&#10003;</td><td>&#10003;</td></tr>
+            <tr><td>Shared history</td><td>&mdash;</td><td>&mdash;</td><td>&#10003;</td></tr>
+            <tr><td>Webhooks</td><td>&mdash;</td><td>&mdash;</td><td>&#10003;</td></tr>
+          </tbody>
+        </table>
+
+        <!-- ─── PRIVACY ────────────────────────────── -->
+        <h2 id="privacy">Privacy &amp; Security</h2>
+        <ul>
+          <li><strong>Screenshots</strong> are processed in-memory and never stored permanently on our servers.</li>
+          <li><strong>Scene graph data</strong> (layer names, positions, styles) is sent encrypted over HTTPS and discarded after analysis.</li>
+          <li><strong>API keys</strong> are stored locally in Figma's <code>clientStorage</code> and transmitted only to our backend.</li>
+          <li><strong>AI analysis</strong> is processed through Google's Gemini API. Google does not use paid API data for model training.</li>
+          <li>All requests are <strong>rate-limited</strong> and validated with <strong>Zod schemas</strong> to prevent abuse.</li>
+          <li>Webhooks are signed with <strong>HMAC-SHA256</strong> for integrity verification.</li>
+        </ul>
+
+        <!-- ─── CHANGELOG ──────────────────────────── -->
+        <h2 id="changelog">Changelog</h2>
+
+        <h3>v0.6.0 <span style="font-weight:400;color:var(--text-light)">— March 2026</span></h3>
+        <ul>
+          <li>Migrated AI backend from Claude to Google Gemini</li>
+          <li>Free tier: Gemini 2.0 Flash (8x cheaper per analysis)</li>
+          <li>Pro/Team: Gemini 2.5 Pro with advanced vision</li>
+          <li>Unified AI provider factory with env-based switching</li>
+        </ul>
+
+        <h3>v0.1.0 <span style="font-weight:400;color:var(--text-light)">— March 2026</span></h3>
+        <ul>
+          <li>Initial release</li>
+          <li>8 review categories (4 instant + 4 AI-powered)</li>
+          <li>Score ring with category breakdown</li>
+          <li>Canvas annotations (Pro)</li>
+          <li>Markdown export (Pro)</li>
+          <li>Review history with pagination</li>
+          <li>Free, Pro, and Team plans</li>
+          <li>Dark mode support</li>
+        </ul>
+
+        <!-- ─── FOOTER NAV ─────────────────────────── -->
+        <div class="doc-footer">
+          <a href="./index.html" class="doc-footer__link doc-footer__link--prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Home
+          </a>
+          <div class="doc-footer__meta">&copy; 2026 AI Design Reviewer</div>
+          <a href="mailto:hello@aidesignreviewer.com" class="doc-footer__link">
+            Contact Support
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle documentation menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ── Sidebar scroll spy ─────────────────────────
+    var sidebarLinks = document.querySelectorAll('.sidebar__link[data-nav]');
+    var sections = [];
+    sidebarLinks.forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        var sec = document.querySelector(href);
+        if (sec) sections.push({ el: sec, link: link });
+      }
+    });
+
+    function updateActive() {
+      var scrollY = window.scrollY + 80;
+      var current = null;
+      sections.forEach(function(s) {
+        if (s.el.offsetTop <= scrollY) current = s;
+      });
+      sidebarLinks.forEach(function(l) { l.classList.remove('active'); });
+      if (current) current.link.classList.add('active');
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        requestAnimationFrame(function() { updateActive(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+    updateActive();
+
+    // ── Mobile sidebar ─────────────────────────────
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('sidebar-overlay');
+    var toggle = document.getElementById('sidebar-toggle');
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function() {
+        var isOpen = sidebar.classList.contains('open');
+        if (isOpen) {
+          closeSidebar();
+        } else {
+          sidebar.classList.add('open');
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+    if (overlay) overlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar on link click (mobile)
+    sidebarLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 960) closeSidebar();
+      });
+    });
+
+    // ── Copy buttons ───────────────────────────────
+    document.querySelectorAll('[data-copy]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var codeEl = btn.closest('.code-block').querySelector('code');
+        if (!codeEl) return;
+        var text = codeEl.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.style.color = 'var(--success)';
+          btn.style.borderColor = 'var(--success)';
+          setTimeout(function() {
+            btn.textContent = orig;
+            btn.style.color = '';
+            btn.style.borderColor = '';
+          }, 1500);
+        });
+      });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>

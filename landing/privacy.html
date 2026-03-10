@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — AI Design Reviewer</title>
+  <meta name="description" content="Privacy Policy for AI Design Reviewer. Learn how we collect, use, and protect your data when you use our Figma design review plugin.">
+  <meta property="og:title" content="Privacy Policy — AI Design Reviewer">
+  <meta property="og:description" content="How AI Design Reviewer handles your data, screenshots, and design information.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aidesignreviewer.com/privacy">
+  <meta property="og:image" content="https://aidesignreviewer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d99ff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d99ff'/%3E%3Cpath d='M8 7h16v4H8V7zm0 7h12v4H8v-4zm0 7h16v4H8v-4z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0d99ff;
+      --brand-dark: #0b7fd4;
+      --brand-light: #e0f2fe;
+      --brand-glow: rgba(13, 153, 255, 0.10);
+      --accent: #8b5cf6;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 720px;
+      --nav-h: 57px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --dot-color: rgba(15, 23, 42, 0.035);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-alt: #111827;
+        --bg-elevated: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        --border: #1e293b;
+        --border-light: #1e293b;
+        --brand-light: rgba(13, 153, 255, 0.15);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+        --dot-color: rgba(255, 255, 255, 0.025);
+      }
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 32px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 1px 1px, var(--dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background: rgba(11,17,32,0.85); }
+    }
+    .nav__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav__logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav__logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--brand);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__logo-icon svg { width: 16px; height: 16px; }
+    .nav__logo b { color: var(--brand); font-weight: 800; }
+    .nav__back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--brand); }
+    .nav__back svg { width: 16px; height: 16px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 24px 48px;
+      text-align: center;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--brand-light);
+      color: var(--brand);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero__badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero__meta {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .hero__meta time { font-weight: 500; }
+
+    /* ── TOC ─────────────────────────────────────── */
+    .toc {
+      max-width: var(--max-w);
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .toc__box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+    }
+    .toc__title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .toc__list {
+      list-style: none;
+      columns: 2;
+      column-gap: 24px;
+    }
+    @media (max-width: 560px) {
+      .toc__list { columns: 1; }
+    }
+    .toc__list li { break-inside: avoid; }
+    .toc__list a {
+      display: block;
+      padding: 5px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc__list a:hover { color: var(--brand); }
+    .toc__list a::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      margin-right: 10px;
+      vertical-align: middle;
+      transition: background 0.2s;
+    }
+    .toc__list a:hover::before { background: var(--brand); }
+
+    /* ── CONTENT ─────────────────────────────────── */
+    .content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .content h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 56px 0 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      scroll-margin-top: calc(var(--nav-h) + 32px);
+    }
+    .content h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+
+    .content h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 32px 0 10px;
+      color: var(--text);
+    }
+
+    .content p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .content ul, .content ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+    .content li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content li::marker { color: var(--text-light); }
+
+    .content strong { color: var(--text); font-weight: 600; }
+
+    .content a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .content a:hover { text-decoration: underline; }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--brand-light);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .highlight strong { color: var(--text); }
+
+    /* Data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 24px;
+      font-size: 14px;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 10px 16px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .data-table tr:hover td { background: var(--bg-alt); }
+
+    @media (max-width: 560px) {
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 8px 10px; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      margin-top: 40px;
+    }
+    .footer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer__brand b { color: var(--brand); font-weight: 800; }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--brand); }
+    .footer__links a.active { color: var(--brand); font-weight: 600; }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    .fade-in-delay-1 { animation-delay: 0.1s; }
+    .fade-in-delay-2 { animation-delay: 0.2s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">
+        <span class="nav__logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="1.5" width="12" height="3" rx="1" fill="#fff"/>
+            <rect x="2" y="6.5" width="9" height="3" rx="1" fill="#fff" opacity=".75"/>
+            <rect x="2" y="11.5" width="12" height="3" rx="1" fill="#fff" opacity=".55"/>
+          </svg>
+        </span>
+        AI Design <b>Reviewer</b>
+      </a>
+      <a href="./index.html" class="nav__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero fade-in">
+    <div class="hero__badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Legal
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="hero__meta">Last updated: <time datetime="2026-03-01">March 1, 2026</time></p>
+  </header>
+
+  <!-- Table of Contents -->
+  <div class="toc fade-in fade-in-delay-1">
+    <div class="toc__box">
+      <div class="toc__title">On this page</div>
+      <ol class="toc__list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data-we-collect">Data We Collect</a></li>
+        <li><a href="#how-we-use">How We Use Your Data</a></li>
+        <li><a href="#design-data">Design Data &amp; Screenshots</a></li>
+        <li><a href="#ai-processing">AI Processing</a></li>
+        <li><a href="#data-storage">Data Storage &amp; Retention</a></li>
+        <li><a href="#third-parties">Third-Party Services</a></li>
+        <li><a href="#cookies">Cookies &amp; Analytics</a></li>
+        <li><a href="#your-rights">Your Rights</a></li>
+        <li><a href="#security">Security Measures</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Policy</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <article class="content fade-in fade-in-delay-2">
+
+    <h2 id="overview">Overview</h2>
+    <p>AI Design Reviewer ("we", "us", "our") is a Figma plugin that provides AI-powered design review and analysis. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our plugin and related services.</p>
+    <p>By using AI Design Reviewer, you agree to the collection and use of information in accordance with this policy. If you do not agree, please do not install or use the plugin.</p>
+
+    <div class="highlight">
+      <strong>The short version:</strong> We process your design screenshots temporarily for AI analysis, never store them permanently, and never share your designs with third parties. Your data is yours.
+    </div>
+
+    <h2 id="data-we-collect">Data We Collect</h2>
+    <p>We collect different types of information depending on how you interact with our services:</p>
+
+    <h3>Account Information</h3>
+    <ul>
+      <li><strong>API key</strong> — Generated when you create an account. Used to authenticate requests and track your usage quota.</li>
+      <li><strong>Email address</strong> — Provided during registration. Used for account communication and billing notifications.</li>
+      <li><strong>Plan and billing data</strong> — Your subscription tier (Free, Pro, Team) and payment information processed through our payment provider.</li>
+    </ul>
+
+    <h3>Design Data (Transient)</h3>
+    <ul>
+      <li><strong>Frame screenshots</strong> — Rasterized images of selected Figma frames, sent for AI analysis.</li>
+      <li><strong>Scene graph metadata</strong> — Structured data describing the layout tree (node names, positions, sizes, styles) of your selected frame.</li>
+      <li><strong>Pre-check results</strong> — Deterministic analysis results (spacing, alignment, contrast) computed locally in your browser.</li>
+    </ul>
+
+    <h3>Usage Data</h3>
+    <ul>
+      <li><strong>Analysis history</strong> — Scores, issue counts, and category breakdowns from each review (stored for Pro and Team users).</li>
+      <li><strong>Plugin events</strong> — Anonymous usage events (e.g., "analysis started", "annotation created") for product improvement.</li>
+    </ul>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Stored?</th>
+          <th>Retention</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>API Key</td>
+          <td>Yes</td>
+          <td>Until account deletion</td>
+          <td>Authentication</td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td>Yes</td>
+          <td>Until account deletion</td>
+          <td>Communication, billing</td>
+        </tr>
+        <tr>
+          <td>Screenshots</td>
+          <td>No</td>
+          <td>In-memory only (~30s)</td>
+          <td>AI analysis input</td>
+        </tr>
+        <tr>
+          <td>Scene graph</td>
+          <td>No</td>
+          <td>In-memory only (~30s)</td>
+          <td>AI analysis input</td>
+        </tr>
+        <tr>
+          <td>Analysis results</td>
+          <td>Pro/Team only</td>
+          <td>90 days</td>
+          <td>Review history</td>
+        </tr>
+        <tr>
+          <td>Usage events</td>
+          <td>Yes (anonymized)</td>
+          <td>12 months</td>
+          <td>Product analytics</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="how-we-use">How We Use Your Data</h2>
+    <p>We use the information we collect for the following purposes:</p>
+    <ul>
+      <li><strong>Providing the service</strong> — Processing your design frames through AI analysis and returning actionable feedback.</li>
+      <li><strong>Authentication &amp; authorization</strong> — Verifying your identity and enforcing plan-based usage limits.</li>
+      <li><strong>Product improvement</strong> — Understanding how designers use the plugin to improve features, fix bugs, and prioritize development.</li>
+      <li><strong>Communication</strong> — Sending account-related notifications, billing receipts, and (with your consent) product updates.</li>
+      <li><strong>Abuse prevention</strong> — Rate limiting, input validation, and detecting unauthorized usage patterns.</li>
+    </ul>
+
+    <h2 id="design-data">Design Data &amp; Screenshots</h2>
+    <p>Your design data receives special protection:</p>
+    <ul>
+      <li>Screenshots and scene graph data are <strong>processed in-memory only</strong>. They are never written to disk or stored in any database.</li>
+      <li>Design data is transmitted over <strong>HTTPS (TLS 1.2+)</strong> and discarded immediately after AI processing completes.</li>
+      <li>We do <strong>not</strong> use your design data to train AI models or improve our algorithms.</li>
+      <li>We do <strong>not</strong> share, sell, or provide access to your design data to any third party, except as described in the AI Processing section below.</li>
+      <li>Pre-check analysis (spacing, alignment, contrast) runs <strong>entirely in your browser</strong> and never leaves your device.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>No persistent storage:</strong> When you run an analysis, your screenshot exists in server memory for approximately 30 seconds during processing. Once the AI returns results, the screenshot is garbage-collected. There is no disk write, no backup, no cache.
+    </div>
+
+    <h2 id="ai-processing">AI Processing</h2>
+    <p>AI Design Reviewer uses <strong>Google's Gemini API</strong> for the AI analysis step. When you run an analysis:</p>
+    <ul>
+      <li>Your screenshot and scene graph are sent to Google's Gemini API as part of an analysis prompt.</li>
+      <li>Google processes the data under their <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">API Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</li>
+      <li>Google's paid Gemini API <strong>does not use your inputs or outputs for model training</strong> (as stated in their API terms).</li>
+      <li>We use Google's API with data processing configurations that minimize retention.</li>
+    </ul>
+
+    <h2 id="data-storage">Data Storage &amp; Retention</h2>
+    <p>Persistent data (account info, analysis history for Pro/Team users) is stored on infrastructure hosted within the United States.</p>
+    <ul>
+      <li><strong>Account data</strong> is retained until you delete your account. You can request account deletion at any time by contacting us.</li>
+      <li><strong>Analysis history</strong> (scores, issue counts) for Pro and Team users is retained for 90 days, after which it is automatically purged.</li>
+      <li><strong>Free tier users</strong> do not have server-side history — all data is transient.</li>
+      <li><strong>Plugin settings</strong> (API key, onboarding state) are stored locally in Figma's client storage on your device.</li>
+    </ul>
+
+    <h2 id="third-parties">Third-Party Services</h2>
+    <p>We use the following third-party services:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Purpose</th>
+          <th>Data Shared</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google (Gemini API)</td>
+          <td>AI design analysis</td>
+          <td>Screenshots, scene graph (transient)</td>
+        </tr>
+        <tr>
+          <td>Stripe</td>
+          <td>Payment processing</td>
+          <td>Billing info (managed by Stripe)</td>
+        </tr>
+        <tr>
+          <td>Figma Plugin API</td>
+          <td>Plugin host platform</td>
+          <td>Plugin runs within Figma's sandbox</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>We do not sell your personal data. We do not share data with advertising networks. We do not use tracking pixels or third-party analytics that profile individual users.</p>
+
+    <h2 id="cookies">Cookies &amp; Analytics</h2>
+    <p>The AI Design Reviewer plugin runs inside Figma and <strong>does not use cookies</strong>. Our landing page website may use:</p>
+    <ul>
+      <li><strong>Essential cookies</strong> — Session management if you log in to a web dashboard (future feature).</li>
+      <li><strong>Anonymous analytics</strong> — Aggregated, non-identifying usage statistics (page views, referral source). No personal data is collected.</li>
+    </ul>
+    <p>We do not use Google Analytics, Facebook Pixel, or any invasive tracking technology.</p>
+
+    <h2 id="your-rights">Your Rights</h2>
+    <p>Depending on your jurisdiction, you may have the following rights regarding your personal data:</p>
+    <ul>
+      <li><strong>Access</strong> — Request a copy of the personal data we hold about you.</li>
+      <li><strong>Correction</strong> — Request correction of inaccurate personal data.</li>
+      <li><strong>Deletion</strong> — Request deletion of your account and all associated data.</li>
+      <li><strong>Data portability</strong> — Request your data in a structured, machine-readable format.</li>
+      <li><strong>Restriction</strong> — Request that we limit processing of your data.</li>
+      <li><strong>Objection</strong> — Object to processing of your data for specific purposes.</li>
+      <li><strong>Withdraw consent</strong> — Where processing is based on consent, you may withdraw it at any time.</li>
+    </ul>
+    <p>To exercise any of these rights, please contact us at <a href="mailto:privacy@aidesignreviewer.com">privacy@aidesignreviewer.com</a>. We will respond within 30 days.</p>
+
+    <h3>For EU/EEA Users (GDPR)</h3>
+    <p>Our legal basis for processing personal data is: (a) performance of a contract (providing the plugin service), (b) legitimate interests (product improvement, security), and (c) consent (marketing communications). You may lodge a complaint with your local data protection authority.</p>
+
+    <h3>For California Users (CCPA)</h3>
+    <p>California residents have additional rights under the CCPA, including the right to know what personal information is collected, the right to delete personal information, and the right to opt out of the sale of personal information. We do not sell personal information.</p>
+
+    <h2 id="security">Security Measures</h2>
+    <p>We implement industry-standard security measures to protect your data:</p>
+    <ul>
+      <li><strong>Encryption in transit</strong> — All data is transmitted over HTTPS with TLS 1.2 or higher.</li>
+      <li><strong>Input validation</strong> — All API inputs are validated using Zod schemas to prevent injection attacks.</li>
+      <li><strong>Rate limiting</strong> — Per-key and per-IP rate limits prevent abuse and brute-force attacks.</li>
+      <li><strong>HMAC-signed webhooks</strong> — Webhook payloads are signed with HMAC-SHA256 to ensure authenticity.</li>
+      <li><strong>API key hashing</strong> — API keys are hashed before storage; we cannot retrieve your raw key.</li>
+      <li><strong>Minimal data collection</strong> — We only collect data that is necessary for providing the service.</li>
+    </ul>
+    <p>No system is 100% secure. If you discover a vulnerability, please report it to <a href="mailto:security@aidesignreviewer.com">security@aidesignreviewer.com</a>.</p>
+
+    <h2 id="children">Children's Privacy</h2>
+    <p>AI Design Reviewer is not intended for use by individuals under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us and we will promptly delete it.</p>
+
+    <h2 id="changes">Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we make material changes, we will:</p>
+    <ul>
+      <li>Update the "Last updated" date at the top of this page.</li>
+      <li>Notify existing users via email for significant changes.</li>
+      <li>Provide a changelog summary in our <a href="./docs.html#changelog">documentation</a>.</li>
+    </ul>
+    <p>Your continued use of the plugin after changes constitutes acceptance of the updated policy.</p>
+
+    <h2 id="contact">Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy or our data practices, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:privacy@aidesignreviewer.com">privacy@aidesignreviewer.com</a></li>
+      <li><strong>General inquiries:</strong> <a href="mailto:hello@aidesignreviewer.com">hello@aidesignreviewer.com</a></li>
+      <li><strong>Security issues:</strong> <a href="mailto:security@aidesignreviewer.com">security@aidesignreviewer.com</a></li>
+    </ul>
+
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">AI Design <b>Reviewer</b></div>
+      <div class="footer__links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./privacy.html" class="active">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./security.html">Security</a>
+      </div>
+      <div class="footer__copy">&copy; 2026 AI Design Reviewer. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
